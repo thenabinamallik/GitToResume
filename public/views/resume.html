@@ -1,0 +1,29 @@
+<div class="resume-template">
+  <div id="actions">
+    <a id="print" href="#">Print</a>
+  </div>
+  <header>
+    <h1>{{name}}</h1>
+    <h2>{{userStatus}}</h2>
+  </header>
+
+  <section>
+    <h3>GitHub Profile</h3>
+    <p>
+      {{#location}}Based in {{location}}. {{/location}}
+      {{#repos}}Public repos: {{repos}} {{/repos}}
+      {{#followers}}Followers: {{followers}}{{/followers}}
+    </p>
+  </section>
+
+  {{#website}}
+  <section>
+    <h3>Website</h3>
+    <a href="{{website}}">{{website}}</a>
+  </section>
+  {{/website}}
+
+  <footer>
+    <small>Generated from GitHub</small>
+  </footer>
+</div>

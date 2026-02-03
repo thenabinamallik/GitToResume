@@ -14,18 +14,42 @@ var trackerId = 'UA-21222559-1';
     }
 })();
 
-$(document).ready(function () {
-    try {
-        if (urlParams[0] !== undefined) {
-            username = urlParams[0];
-            run();
-        } else {
-            home();
+// Ensure the #resume element exists (React may mount it later)
+function initWhenReady() {
+    var attempts = 0;
+    var maxAttempts = 40; // ~8s
+    var interval = setInterval(function () {
+        attempts++;
+        if (document.getElementById('resume')) {
+            clearInterval(interval);
+            try {
+                if (urlParams[0] !== undefined) {
+                    username = urlParams[0];
+                    run();
+                } else {
+                    home();
+                }
+            } catch (err) {
+                try { console.log(err); } catch (e) {}
+            }
+        } else if (attempts >= maxAttempts) {
+            clearInterval(interval);
+            // fallback: try once anyway
+            try {
+                if (urlParams[0] !== undefined) {
+                    username = urlParams[0];
+                    run();
+                } else {
+                    home();
+                }
+            } catch (err) {
+                try { console.log(err); } catch (e) {}
+            }
         }
-    } catch (err) {
-        try { console.log(err); } catch (e) {}
-    }
-});
+    }, 200);
+}
+
+$(document).ready(initWhenReady);
 
 /* ---------- shared ajax loader ---------- */
 var loadView = function (url) {
