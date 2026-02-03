@@ -98,7 +98,9 @@ export default function ResumeOrg({
         <h2 className="text-2xl font-semibold mb-3">
           Languages
         </h2>
-        <div id="content-languages"></div>
+        <div id="content-languages" className="flex flex-wrap gap-2">
+          <span className="text-gray-500">No language data</span>
+        </div>
       </section>
 
       {/* repositories */}
@@ -106,8 +108,8 @@ export default function ResumeOrg({
         <h2 className="text-2xl font-semibold mb-3">
           Our Popular Repositories
         </h2>
-        <div id="jobs">
-          <span>Loading information...</span>
+        <div id="jobs" className="space-y-4">
+          <span className="text-gray-500">No repositories available</span>
         </div>
       </section>
 

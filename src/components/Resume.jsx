@@ -12,7 +12,9 @@ export default function Resume({
   followers,
   followersLabel,
   website,
-  resume_url
+  resume_url,
+  languages = [],
+  popularRepos = []
 }) {
   function handlePrint(e) {
     e.preventDefault();
@@ -129,8 +131,13 @@ export default function Resume({
         <h2 className="text-2xl font-semibold mb-3">
           Languages
         </h2>
-        <div id="content-languages">
-          {/* filled later */}
+        <div id="content-languages" className="flex flex-wrap gap-2">
+          {languages.length === 0 && <span className="text-gray-500">No language data</span>}
+          {languages.map((lang) => (
+            <span key={lang.name} className="px-2 py-1 bg-gray-100 rounded text-sm">
+              {lang.name} ({lang.count})
+            </span>
+          ))}
         </div>
       </section>
 
@@ -139,8 +146,15 @@ export default function Resume({
         <h2 className="text-2xl font-semibold mb-3">
           Popular Repositories
         </h2>
-        <div id="jobs">
-          <span>Loading information...</span>
+        <div id="jobs" className="space-y-4">
+          {popularRepos.length === 0 && <span className="text-gray-500">No repositories available</span>}
+          {popularRepos.slice(0, 6).map((repo) => (
+            <div key={repo.id} className="border p-3 rounded">
+              <a href={repo.html_url} className="text-blue-600 hover:underline font-medium">{repo.name}</a>
+              {repo.description && <p className="text-gray-700">{repo.description}</p>}
+              <div className="text-sm text-gray-500">★ {repo.watchers_count} · Forks: {repo.forks_count}</div>
+            </div>
+          ))}
         </div>
       </section>
 
